@@ -29,6 +29,22 @@ export default function ProjectDetail() {
           <span className="case-source-note">{project.type}</span>
         </div>
       </div>
+      {project.screenshots && (
+        <section className="shell case-screenshots" aria-labelledby="case-screenshots-heading">
+          <h2 id="case-screenshots-heading">Workflow preview</h2>
+          <p>Design previews with sample data.</p>
+          <div className="case-screenshot-grid">
+            {project.screenshots.map(screenshot => (
+              <figure key={screenshot.src}>
+                <a href={screenshot.src} target="_blank" rel="noreferrer" aria-label={`Open full image. ${screenshot.alt}`}>
+                  <img src={screenshot.src} alt={screenshot.alt} width="1200" height="750" loading="lazy" />
+                </a>
+                <figcaption>{screenshot.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
       <section className="shell case-diagram-section" aria-label="Architecture overview">
         <FlowDiagram project={project} />
       </section>
@@ -51,7 +67,11 @@ export default function ProjectDetail() {
           </div>
           <div className="case-aside-card slim">
             <h3>Source & verification</h3>
-            <p>This case study summarizes details from {project.featured ? 'my resume' : 'my earlier LinkedIn profile'}. It does not represent a live hosted demo.</p>
+            {project.verificationUrl ? (
+              <p>The source includes local Docker setup instructions. See the <a href={project.verificationUrl} target="_blank" rel="noreferrer">release verification notes</a> for recorded checks.</p>
+            ) : (
+              <p>This case study summarizes details from {project.featured ? 'my resume' : 'my earlier LinkedIn profile'}. It does not represent a live hosted demo.</p>
+            )}
             {!project.repoUrl && <p className="aside-alert">A project-specific repository link is not configured yet. The GitHub button currently opens my GitHub profile.</p>}
           </div>
         </aside>

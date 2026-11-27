@@ -12,7 +12,7 @@ export const profile = {
   email: 'ganeshmadatha159@gmail.com',
   github: 'https://github.com/MadathaGanesh',
   linkedin: 'https://www.linkedin.com/in/madathaganesh-java-backend-developer/',
-  siteUrl: 'https://madathaganeshpersonalportfolio.netlify.app',
+  siteUrl: 'https://ganesh-madatha-portfolio.netlify.app',
   resumeUrl: '/resume.pdf',
   experience: '2+ years',
   joiningNotice: '30 days',
@@ -68,6 +68,41 @@ export const experience = {
 };
 
 export const projects = [
+  {
+    slug: 'careerforge-ai',
+    number: '05',
+    title: 'CareerForge AI',
+    subtitle: 'A full-stack résumé workspace that keeps candidates in control of AI-assisted edits.',
+    category: 'Full-stack AI',
+    type: 'Personal project',
+    featured: true,
+    description: 'CareerForge helps job seekers compare a résumé against a job description, review proposed changes against the source, and export a tailored résumé. A React and TypeScript client talks to a Java 21 and Spring Boot API backed by PostgreSQL.',
+    stack: ['Java 21', 'Spring Boot 4', 'PostgreSQL', 'React', 'TypeScript', 'Gemini', 'Docker Compose', 'Playwright'],
+    repoUrl: 'https://github.com/MadathaGanesh/ganesh-madatha-portfolio/tree/main/careerforge',
+    verificationUrl: 'https://github.com/MadathaGanesh/ganesh-madatha-portfolio/blob/main/careerforge/docs/VERIFICATION_RESULTS.md',
+    accent: 'cyan',
+    screenshots: [
+      { src: '/careerforge/resume-studio.webp', alt: 'Resume Studio showing original text, proposed wording, supporting evidence, and edit decisions', caption: 'Resume Studio lets users review each suggested edit before exporting.' },
+      { src: '/careerforge/job-fit.webp', alt: 'Job fit screen showing matched requirements, résumé evidence, and a gap', caption: 'Job fit analysis connects role requirements to evidence in the résumé.' },
+    ],
+    highlights: [
+      'Built an asynchronous AI workflow with PostgreSQL-backed job claims and retries.',
+      'Validated Gemini responses against JSON schemas and tied proposed edits to the source résumé.',
+      'Built a review and export workflow for PDF, DOCX, Jake PDF, and editable LaTeX.',
+      'Added Flyway migrations, a local Docker Compose setup, and backend and browser tests.',
+    ],
+    flow: [
+      { title: 'React workspace', detail: 'Upload and review' },
+      { title: 'Spring Boot API', detail: 'Validate and queue' },
+      { title: 'PostgreSQL', detail: 'Persist and claim jobs' },
+      { title: 'AI worker', detail: 'Generate and validate suggestions' },
+    ],
+    narrative: [
+      { title: 'Process AI requests asynchronously', body: 'The API stores AI jobs in PostgreSQL so the request can return while a worker processes the task. Workers use row-level locking with SKIP LOCKED to claim jobs without taking the same job concurrently.' },
+      { title: 'Keep the original résumé as evidence', body: 'The backend validates structured responses and checks whether proposed edits refer to text in the source résumé. Candidates can accept, correct, or reject individual suggestions before export.' },
+      { title: 'Make verification repeatable', body: 'Docker Compose runs the application with PostgreSQL and Mailpit for local email testing. Java tests cover backend behavior, while Playwright and API smoke checks exercise user workflows.' },
+    ],
+  },
   {
     slug: 'real-time-event-processing',
     number: '01',

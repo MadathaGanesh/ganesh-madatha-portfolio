@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://madathaganeshpersonalportfolio.netlify.app/sitemap.xml
+Sitemap: https://ganesh-madatha-portfolio.netlify.app/sitemap.xml
