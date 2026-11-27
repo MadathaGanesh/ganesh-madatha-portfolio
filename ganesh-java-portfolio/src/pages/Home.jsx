@@ -63,7 +63,7 @@ function IconForSkill({ kind }) {
 export default function Home() {
   const [projectFilter, setProjectFilter] = useState('Featured');
   const [copied, setCopied] = useState(false);
-  const filters = ['Featured', 'All', 'Full-stack AI', 'Event-driven', 'Security', 'REST APIs'];
+  const filters = ['Featured', 'All', 'Event-driven', 'Security', 'REST APIs'];
   const visibleProjects = projects.filter(p => {
     if (projectFilter === 'Featured') return p.featured;
     if (projectFilter === 'All') return true;
@@ -90,7 +90,7 @@ export default function Home() {
             <h1>Engineering the<br/><span>backend</span> that<br/>powers products<span className="accent-period">.</span></h1>
             <p className="hero-description">{profile.intro}</p>
             <div className="hero-buttons">
-              <Link to="/projects/careerforge-ai" className="button button-solid">View CareerForge AI <ArrowUpRight size={18}/></Link>
+              <Link to="/#projects" className="button button-solid">Explore my work <ArrowUpRight size={18}/></Link>
               <a href={profile.resumeUrl} className="button button-outline" target="_blank" rel="noopener noreferrer"><Download size={18}/> View résumé</a>
             </div>
             <div className="hero-foot">
@@ -160,7 +160,7 @@ export default function Home() {
 
       <section className="section projects-section" id="projects">
         <div className="shell">
-          <SectionHeading index="03" eyebrow="SELECTED PROJECTS" title="Built to learn. Made to last" description="Case studies covering AI-assisted workflows, backend architecture, security, and event processing." aside={<span className="outlined-count">0{projects.length} PROJECTS</span>}/>
+          <SectionHeading index="03" eyebrow="SELECTED PROJECTS" title="Built to learn. Made to last" description="A closer look at backend architecture, security, event processing and practical implementation choices." aside={<span className="outlined-count">0{projects.length} PROJECTS</span>}/>
           <div className="project-toolbar" aria-label="Filter projects">
             {filters.map(filter => <button key={filter} className={`filter-button ${projectFilter === filter ? 'active' : ''}`} aria-pressed={projectFilter === filter} onClick={() => setProjectFilter(filter)} type="button">{filter}</button>)}
           </div>
